@@ -55,7 +55,7 @@ export function MobileNav() {
           <Link href="/shop" onClick={close}>Services & Pricing</Link>
           <Link href="/services" onClick={close}>Division Capabilities</Link>
           <Link href="/etsa" onClick={close}>ETSA™</Link>
-          <Link href="/intake" className={styles.cta} onClick={close}>
+          <Link href="/intake/start" className={styles.cta} onClick={close}>
             TELL US ABOUT YOUR THING
           </Link>
           <Link href="/portal" className={styles.clientLink} onClick={close}>

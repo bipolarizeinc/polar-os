@@ -74,10 +74,27 @@ test("public service inquiry is short, while the paid service brief and offer at
   const brief = new URL(catalog.offerIntakeUrl(offer), "https://www.polarpaw.online");
   assert.equal(inquiry.pathname, "/intake/start");
   assert.equal(inquiry.searchParams.get("source"), "service-inquiry");
-  assert.equal(brief.pathname, "/intake");
+  assert.equal(brief.pathname, "/intake/brief");
   assert.equal(brief.searchParams.get("source"), "service-order");
   for (const url of [inquiry, brief]) {
     assert.equal(url.searchParams.get("division"), offer.division);
     assert.equal(url.searchParams.get("service"), offer.name);
   }
+});
+
+test("first-party intake aliases retain the full service brief for legacy service-order bookmarks", async () => {
+  const nextConfig = loadTs()("next.config.ts").default;
+  const rules = (await nextConfig.redirects()).filter(rule => rule.source === "/intake");
+  assert.equal(rules.length, 2);
+  assert.equal(rules[0].has[0].key, "source");
+  assert.equal(rules[0].has[0].value, "service-order");
+  assert.equal(rules[0].destination, "/intake/brief");
+  assert.equal(rules[1].destination, "/intake/start");
+  assert.ok(rules.every(rule => rule.permanent === false));
+});
+
+test("old extraction attribution remains displayable under the current offering name", () => {
+  const { intakeDisplayService } = loadTs()("app/lib/intake-labels.ts");
+  assert.equal(intakeDisplayService("Idea Extraction Session™"), "Idea Extraction™");
+  assert.equal(intakeDisplayService("Marketing Strategy Session"), "Marketing Strategy Session");
 });

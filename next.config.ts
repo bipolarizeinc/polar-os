@@ -26,9 +26,11 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/intake",
-        destination: "https://your-thing-extractor.bipolarized.chatgpt.site",
+        has: [{ type: "query", key: "source", value: "service-order" }],
+        destination: "/intake/brief",
         permanent: false,
       },
+      { source: "/intake", destination: "/intake/start", permanent: false },
       { source: "/etas", destination: "/etsa", permanent: true },
       { source: "/ecosystem", destination: "/services", permanent: true },
       { source: "/products", destination: "/services", permanent: true },

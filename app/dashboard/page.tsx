@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const actions = [
-  ["01", "START YOUR BLUEPRINT", "/intake?source=dashboard", "Tell us what is in your head. P.O.L.A.R. will route the idea into the Bipolarization Method."],
+  ["01", "START YOUR BLUEPRINT", "/intake/start?source=dashboard", "Tell us what is in your head. P.O.L.A.R. will route the idea into the Bipolarization Method."],
   ["02", "CONTINUE ETSA™", "/etsa", "Open the Enterprise Talent & Skills Alignment system and continue your assessment workflow."],
   ["03", "EXPLORE SERVICES", "/services", "Review flagship systems, direct services, starting prices, and the right path for your thing."],
   ["04", "OPEN CUSTOMER PORTAL", "/portal", "Access every customer-facing destination, division, and P.O.L.A.R. operating surface."],
@@ -101,7 +101,7 @@ export default async function DashboardPage() {
               <Link href="/command-center">OPEN OR RECOVER BLUEPRINT →</Link>
             </> : <>
               <p>No Blueprint engagement is attached to this account yet. Begin intake and we will create the operating record from your actual submission.</p>
-              <Link href="/intake?source=dashboard">INITIALIZE BLUEPRINT EXTRACTION →</Link>
+              <Link href="/intake/start?source=dashboard">INITIALIZE BLUEPRINT EXTRACTION →</Link>
             </>}
           </div>
           <div className={styles.blueprintVisual}>

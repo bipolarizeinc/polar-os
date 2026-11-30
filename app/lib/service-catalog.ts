@@ -203,5 +203,5 @@ export function getServiceOffer(slug: string) {
 }
 export function offerIntakeUrl(offer: ServiceOffer, mode: "full" | "quick" = "full") {
   const query = new URLSearchParams({ division: offer.division, service: offer.name, source: mode === "quick" ? "service-inquiry" : "service-order" });
-  return `${mode === "quick" ? "/intake/start" : "/intake"}?${query}`;
+  return `${mode === "quick" ? "/intake/start" : "/intake/brief"}?${query}`;
 }

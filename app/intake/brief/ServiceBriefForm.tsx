@@ -2,7 +2,8 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import styles from "./intake.module.css";
+import { intakeDisplayService } from "../../lib/intake-labels";
+import styles from "../intake.module.css";
 
 type Analysis = {
   routingRationale: string;
@@ -38,12 +39,12 @@ const fields = [
   ["blocker", "WHAT IS BLOCKING IT RIGHT NOW?", "Name the confusion, risk, missing structure, resources, technology, funding, or bottleneck."],
   ["desiredOutcome", "WHAT SHOULD IT BECOME?", "Describe the functional outcome, business model, revenue goal, impact, or future."],
   ["existingAssets", "WHAT ALREADY EXISTS?", "Research, documents, prototypes, websites, branding, systems, partners, or prior work."],
-  ["requestedHelp", "WHAT HELP DO YOU THINK YOU NEED?", "It is completely acceptable to be unsure."],
+  ["requestedHelp", "WHAT WORK ARE YOU LOOKING FOR?", "It is completely acceptable to be unsure."],
   ["constraints", "TIMELINE, BUDGET, OR CONSTRAINTS", "Deadlines, budget range, legal concerns, confidentiality needs, or non-negotiables."],
   ["additionalContext", "ANYTHING ELSE POLAR SHOULD KNOW?", "Contradictions, context, history, or details that do not fit neatly anywhere else."],
 ] as const;
 
-export default function IntakePage() {
+export default function ServiceBriefForm() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -89,7 +90,7 @@ export default function IntakePage() {
     return (
       <main className={styles.shell}>
         <section className={styles.confirmation}>
-          <p className={styles.status}>BLUEPRINT EXTRACTION ANALYZED</p>
+          <p className={styles.status}>SERVICE BRIEF RECEIVED</p>
           <h1>{result.extractionId}</h1>
           <p>Primary routing recommendation: <strong>{result.recommendedModule}</strong></p>
           <p>{result.persisted ? "Your intake and analysis are secured in the POLAR memory layer." : result.message}</p>
@@ -136,11 +137,11 @@ export default function IntakePage() {
   return (
     <main className={styles.shell}>
       <header className={styles.header}>
-        <p className={styles.status}>P.O.L.A.R. BLUEPRINT EXTRACTION // ACTIVE</p>
-        <h1>TELL US ABOUT <em>YOUR THING.</em></h1>
-        <p>Raw, incomplete, contradictory, and unconventional is welcome. POLAR needs the real version, not a pitch-deck version cleaned up for somebody else.</p>
+        <p className={styles.status}>BPEI SERVICE HANDOFF</p>
+        <h1>COMPLETE YOUR <em>SERVICE BRIEF.</em></h1>
+        <p>Tell us what your selected service needs to accomplish and share the details BPEI should review. If you paid already, use the same email you used at checkout. Sending this brief does not take or confirm payment.</p>
         {(context.division || context.service) && (
-          <p className={styles.status}>ROUTING CONTEXT // {[context.division, context.service].filter(Boolean).join(" · ")}</p>
+          <p className={styles.status}>ROUTING CONTEXT // {[context.division, intakeDisplayService(context.service)].filter(Boolean).join(" · ")}</p>
         )}
       </header>
 
@@ -148,6 +149,7 @@ export default function IntakePage() {
         <input type="hidden" name="requestedDivision" value={context.division} />
         <input type="hidden" name="requestedService" value={context.service} />
         <input type="hidden" name="referralSource" value={context.source} />
+        <input type="hidden" name="intakeMode" value="full" />
         <div className={styles.identityGrid}>
           <label>NAME<input name="founderName" autoComplete="name" /></label>
           <label>EMAIL<input name="email" type="email" autoComplete="email" /></label>
@@ -165,7 +167,7 @@ export default function IntakePage() {
 
         {error && <p className={styles.error}>{error}</p>}
         <button className={styles.button} disabled={submitting} type="submit">
-          {submitting ? "POLAR IS ANALYZING..." : "INITIALIZE BLUEPRINT EXTRACTION"}
+          {submitting ? "SENDING YOUR BRIEF…" : "SEND SERVICE BRIEF"}
         </button>
       </form>
     </main>

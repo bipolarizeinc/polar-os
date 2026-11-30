@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MarketingShell } from "../components/MarketingShell";
 
 const platforms = [
-  { number:"01", name:"Blueprint Extraction", status:"PUBLIC / ACTIVE", description:"P.O.L.A.R. extracts founder intelligence from the raw version of an idea, analyzes clarity and readiness, identifies contradictions and risks, and routes the work into the appropriate BPEI build path.", href:"/intake", action:"START EXTRACTION" },
+  { number:"01", name:"Blueprint Extraction", status:"PUBLIC / ACTIVE", description:"Share a starting point through a short intake. Idea Extraction is the first step of the $499 Bipolarized Blueprint™, not a standalone offer.", href:"/intake/start", action:"START EXTRACTION" },
   { number:"02", name:"ETSA™", status:"PILOT / ACTIVE", description:"Enterprise Talent & Skills Alignment turns assessment responses and applied challenges into a versioned talent profile with competency evidence, department alignment, readiness signals, development priorities, and human-review checkpoints.", href:"/etsa", action:"ENTER ETSA™" },
   { number:"03", name:"Client Operations", status:"AUTHENTICATED", description:"The secure client layer connects accounts to the dashboard, portal, assessment history, Blueprint work, services, support, and future BPEI operating modules.", href:"/welcome?next=/dashboard", action:"ENTER CLIENT OPERATIONS" },
 ];
@@ -40,9 +40,9 @@ export default function PlatformsPage() {
           <figure><Image src="/brand/approved/POLAR_FACILITY_GUARDIAN_APPROVED.jpg" alt="P.O.L.A.R. guarding the BI POLARIZE operating environment" fill sizes="(max-width: 760px) 100vw, 33vw" /></figure>
           <span>01 // PROTECT</span><h3>Secure Client Operations</h3><p>Enter the authenticated dashboard, portal, assessment history, and Blueprint workspace.</p><b>OPEN CLIENT ACCESS →</b>
         </Link>
-        <Link href="/intake">
+        <Link href="/intake/start">
           <figure><Image src="/brand/approved/POLAR_HOLOGRAPHIC_SYSTEMS_APPROVED.jpg" alt="P.O.L.A.R. analyzing business intelligence and system data" fill sizes="(max-width: 760px) 100vw, 33vw" /></figure>
-          <span>02 // ANALYZE</span><h3>Extract the Real Idea</h3><p>Turn scattered founder knowledge into a saved analysis, routing decision, and Blueprint starting point.</p><b>START BLUEPRINT EXTRACTION →</b>
+          <span>02 // ANALYZE</span><h3>Extract the Real Idea</h3><p>Send a short brief so BPEI can review your idea and route it to the right offer.</p><b>START BLUEPRINT EXTRACTION →</b>
         </Link>
         <Link href="/contact">
           <figure><Image src="/brand/approved/POLAR_HOLOGRAPHIC_PORTRAIT_APPROVED.png" alt="P.O.L.A.R. enterprise intelligence companion" fill sizes="(max-width: 760px) 100vw, 33vw" /></figure>

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import { intakeDisplayService } from "../../lib/intake-labels";
 import styles from "../intake.module.css";
 
 type Analysis = {
@@ -93,7 +94,7 @@ export default function IntakePage() {
           <p className={styles.status}>BLUEPRINT EXTRACTION ANALYZED</p>
           <h1>{result.extractionId}</h1>
           <p>First-pass routing: <strong>{result.recommendedModule}</strong></p>
-          {result.intakeMode === "quick" && <p>This is a starting point, not the completed Blueprint or a final assessment. The working session is where we clarify your audience, priorities, and next steps.</p>}
+          {result.intakeMode === "quick" && <p>This is a starting point, not the completed Blueprint or a final assessment. BPEI uses the intake to understand what you need and clarify the next step.</p>}
           <p>{result.persisted ? "Your intake and analysis are secured in the POLAR memory layer." : result.message}</p>
 
           {result.analysis && (
@@ -140,9 +141,9 @@ export default function IntakePage() {
       <header className={styles.header}>
         <p className={styles.status}>P.O.L.A.R. BLUEPRINT EXTRACTION // ACTIVE</p>
         <h1>TELL US ABOUT <em>YOUR THING.</em></h1>
-        <p>Start with three answers. No pitch deck needed. We’ll use this to understand your starting point. The Idea Extraction Session is the first step of the $499 Blueprint; sending this intake doesn’t purchase it.</p>
+        <p>Start with three answers. No pitch deck needed. We’ll use this to understand your starting point. Idea Extraction is the first step of the $499 Bipolarized Blueprint™. This free intake is not a purchase. Already selected an individual service? We’ll route your request to that service.</p>
         {(context.division || context.service) && (
-          <p className={styles.status}>ROUTING CONTEXT // {[context.division, context.service].filter(Boolean).join(" · ")}</p>
+          <p className={styles.status}>ROUTING CONTEXT // {[context.division, intakeDisplayService(context.service)].filter(Boolean).join(" · ")}</p>
         )}
       </header>
 
