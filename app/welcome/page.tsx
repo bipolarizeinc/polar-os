@@ -3,6 +3,7 @@ import Link from "next/link";
 import { customerDestination } from "../lib/customer-navigation";
 import Image from "next/image";
 import { CustomerAuthPanel } from "../components/CustomerAuthPanel";
+import { DirectedIntro } from "./DirectedIntro";
 import styles from "./welcome.module.css";
 
 export const metadata: Metadata = {
@@ -14,8 +15,30 @@ export const metadata: Metadata = {
 
 export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ next?: string | string[]; reason?: string | string[]; mode?: string | string[] }> }) {
   const params = await searchParams;
-  const rawNext = Array.isArray(params.next) ? params.next[0] : params.next;
-  const nextPath = customerDestination(rawNext);
+  const destination = customerDestination(typeof params.next === "string" ? params.next : undefined, null);
+  const directed = destination !== null || params.reason === "session";
+  const initialMode = params.mode === "register" ? "register" : "login";
+  const access = (
+    <div>
+      {params.reason === "session" && <p role="status">Your session has ended. Sign in to continue where you left off.</p>}
+      <CustomerAuthPanel nextPath={destination ?? "/dashboard"} initialMode={initialMode} directed={directed} />
+      <div className={styles.accessLinks}>
+        <Link href="/">← Back to BPEI</Link>
+        <Link href="/contact">Need help accessing your account?</Link>
+      </div>
+    </div>
+  );
+
+  if (directed) return (
+    <main className={styles.gateway}>
+      <section className={styles.directed} id="access">
+        <div className={styles.brandLine}>BI POLARIZE ENTERPRISES, INC. // CUSTOMER ACCESS</div>
+        <h1>Customer access</h1>
+        {access}
+        <DirectedIntro />
+      </section>
+    </main>
+  );
 
   return (
     <main className={styles.gateway}>
@@ -37,7 +60,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
         <div className={styles.accessVisual}>
           <Image src="/brand/approved/BPEI_POLAR_TECH_INTERFACE_HD.png" alt="P.O.L.A.R. customer access interface" fill sizes="(max-width: 900px) 100vw, 46vw" />
         </div>
-        <div>{params.reason === "session" && <p role="status">Your session has ended. Sign in to continue where you left off.</p>}<CustomerAuthPanel nextPath={nextPath} initialMode={params.mode === "register" ? "register" : "login"} /><Link href="/">← Back to BPEI</Link><p><Link href="/contact">Need help accessing your account?</Link></p></div>
+        {access}
       </section>
     </main>
   );

@@ -4,10 +4,16 @@ import { PILOT_VERSION } from "../../lib/etsa/pilot-evidence";
 import product from "../product.module.css";
 import { PilotWalkthrough } from "./PilotWalkthrough";
 import styles from "./pilot.module.css";
+import { etsaShareImage } from "../share-image";
+
+const description = "Explore two fictional work samples and see how ETSA presents evidence and limits. No account, payment, or personal information.";
+const share = { title: "Try the ETSA™ evidence walkthrough", description };
 
 export const metadata:Metadata={
   title:"Try ETSA™ | Guided Product Pilot",
-  description:"Explore two fictional work samples and see how ETSA presents evidence and limits. No account, payment, or personal information.",
+  description,
+  openGraph: { ...share, url: "/etsa/pilot", images: [etsaShareImage] },
+  twitter: { ...share, card: "summary_large_image", images: [etsaShareImage] },
   alternates:{canonical:"/etsa/pilot"},
   robots:{index:false,follow:true},
 };

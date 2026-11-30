@@ -130,6 +130,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "BI POLARIZE ENTERPRISES, INC.",
+  alternateName: ["PolarPaw.online", "PolarPaw"],
   url: siteUrl,
   description: "Innovation infrastructure, business architecture, AI systems, documentation, branding, automation, media, and the Bipolarized Blueprint™.",
   potentialAction: {
