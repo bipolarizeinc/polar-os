@@ -16,10 +16,10 @@ type Landing = {
 export const flagshipLanding = {
   extraction: {
     promise: "Get the idea out of your head.",
-    intro: "Bring the voice notes, sketches, and half-built plans. In a guided working session, we separate the core idea from the noise and decide what is worth building first.",
+    intro: "Start with what you want to build and what is holding it up. In the Blueprint, BPEI reviews your starting point and turns it into a clear concept, audience, problem, and first decision.",
     fit: "You have an idea you can talk about for an hour but can’t explain in a sentence. Or you have three possible directions and need to choose one.",
     bring: "Start with what you’re building, what’s blocking it, and how to reach you. An unfinished idea is enough.",
-    scope: "Extraction is step one of the $499 Bipolarized Blueprint™. The short intake is free to submit; the working session is included with the Blueprint, not sold separately here.",
+    scope: "Extraction is step one of the $499 Bipolarized Blueprint™. The short intake is free to submit. Idea Extraction is included in the Blueprint and is not sold or booked separately.",
     deliverables: [
       ["A clear concept", "A plain-language description of what you’re building and why it matters."],
       ["An audience and problem", "Who it’s for and which problem you want to solve first."],
@@ -27,7 +27,7 @@ export const flagshipLanding = {
     ],
     questions: [
       ["Do I need a business plan first?", "No. Bring what you know, including what you’re unsure about."],
-      ["Does submitting the intake buy the session?", "No. The intake starts the conversation. The session is included when you purchase the Blueprint."],
+      ["Does submitting the intake buy the Blueprint?", "No. It sends BPEI your starting point. To order, review the $499 Blueprint at checkout."],
     ],
     action: "Tell Us About Your Thing™",
     accent: "#64e7ff",
@@ -36,7 +36,7 @@ export const flagshipLanding = {
     promise: "Know what to build, and in what order.",
     intro: "Turn a promising idea into a working plan. The Blueprint defines what you’re selling, who it’s for, how it can operate, and which decisions and builds come next.",
     fit: "You can see the opportunity but need to turn scattered tasks, offers, and assumptions into one plan you can act on.",
-    bring: "Bring the concept, any current offer or assets, and the decisions you’re stuck on. We start with the included Idea Extraction Session™.",
+    bring: "Bring the concept, any current offer or assets, and the decisions you’re stuck on. We start with the included Idea Extraction™.",
     scope: "$499 includes Extraction and the Blueprint engagement. Buildout, filing fees, deployment, and funding applications are separately scoped.",
     deliverables: [
       ["Offer and positioning", "The customer, the problem, the offer, and how to communicate it."],

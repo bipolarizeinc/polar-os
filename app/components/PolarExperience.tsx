@@ -173,7 +173,7 @@ export function PolarExperience() {
           <small>P.O.L.A.R. // PRESENCE CHECK</small>
           <h2>UMMM… ARE YOU OKAY?</h2>
           <p>Is everything alright? You can always tell me about your thing, idea, or issue directly.</p>
-          <a href="/intake" data-polar-module="intake">TELL P.O.L.A.R. YOUR THING →</a>
+          <a href="/intake/start" data-polar-module="intake">TELL P.O.L.A.R. YOUR THING →</a>
         </aside>
       )}
 

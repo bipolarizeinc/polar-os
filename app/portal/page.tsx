@@ -15,7 +15,7 @@ const destinations = [
   ["PLATFORMS", "/platforms", "Open the BPEI product layer: Blueprint Extraction and ETSA™."],
   ["ABOUT", "/about", "Understand the company, methodology, and operating philosophy."],
   ["CONTACT", "/contact", "Reach BI POLARIZE directly."],
-  ["TELL US ABOUT YOUR THING", "/intake", "Start a routed intake with your customer context already connected."],
+  ["TELL US ABOUT YOUR THING", "/intake/start", "Start a routed intake with your customer context already connected."],
 ] as const;
 
 export default async function CustomerPortalPage() {

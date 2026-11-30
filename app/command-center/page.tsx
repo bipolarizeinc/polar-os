@@ -150,7 +150,7 @@ export default function CommandCenterPage() {
               {loading ? "POLAR IS RETRIEVING..." : "ENTER COMMAND CENTER"}
             </button>
           </form>
-          <Link href="/intake">START A NEW EXTRACTION →</Link>
+          <Link href="/intake/start">START A NEW EXTRACTION →</Link>
         </section>
       </main>
     );

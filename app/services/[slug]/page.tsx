@@ -66,7 +66,7 @@ export default async function ServiceLandingPage({ params }: Props) {
         ],
         offers: {
           "@type": "Offer",
-          url: purchaseOffer ? `${siteUrl}/checkout/${purchaseOffer.slug}` : `${siteUrl}/intake?division=${page.division}&service=${encodeURIComponent(page.service)}&source=seo-service-page`,
+          url: purchaseOffer ? `${siteUrl}/checkout/${purchaseOffer.slug}` : `${siteUrl}/intake/start?division=${page.division}&service=${encodeURIComponent(page.service)}&source=seo-service-page`,
           priceSpecification: {
             "@type": "PriceSpecification",
             priceCurrency: "USD",
