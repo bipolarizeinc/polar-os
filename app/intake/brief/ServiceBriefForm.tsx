@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import { intakeReceiptStatus } from "../../lib/intake-receipt";
 import { intakeDisplayService } from "../../lib/intake-labels";
 import styles from "../intake.module.css";
 
@@ -26,8 +27,7 @@ type Result = {
   recoveryToken?: string;
   recommendedModule: string;
   analysis?: Analysis;
-  persisted: boolean;
-  message?: string;
+  persisted: true;
 };
 
 type IntakeContext = { division: string; service: string; source: string };
@@ -73,14 +73,21 @@ export default function ServiceBriefForm() {
       });
       const body = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        setError(body.error ?? "POLAR could not process this intake.");
+      const receipt = intakeReceiptStatus(response.status, body);
+      if (receipt !== "received") {
+        if (receipt === "not-sent") {
+          setError("Your service brief was not sent to BPEI. Your answers are still here. Try again without reloading the page.");
+        } else if (receipt === "invalid") {
+          setError("Your service brief was not sent. Check the required fields and try again. Your answers are still here.");
+        } else {
+          setError("We couldn’t confirm your service brief was received. Your answers are still here. If the problem persists, contact BPEI before trying again.");
+        }
         return;
       }
 
-      setResult(body);
+      setResult(body as Result);
     } catch {
-      setError("POLAR could not reach the intake system. Check your connection and try again.");
+      setError("We couldn’t confirm your service brief was received. Check your connection without reloading; your answers are still here.");
     } finally {
       setSubmitting(false);
     }
@@ -93,7 +100,7 @@ export default function ServiceBriefForm() {
           <p className={styles.status}>SERVICE BRIEF RECEIVED</p>
           <h1>{result.extractionId}</h1>
           <p>Primary routing recommendation: <strong>{result.recommendedModule}</strong></p>
-          <p>{result.persisted ? "Your intake and analysis are secured in the POLAR memory layer." : result.message}</p>
+          <p>Your service brief is saved.</p>
 
           {result.analysis && (
             <>
@@ -165,7 +172,7 @@ export default function ServiceBriefForm() {
           </label>
         ))}
 
-        {error && <p className={styles.error}>{error}</p>}
+        {error && <p className={styles.error} role="alert">{error}</p>}
         <button className={styles.button} disabled={submitting} type="submit">
           {submitting ? "SENDING YOUR BRIEF…" : "SEND SERVICE BRIEF"}
         </button>
