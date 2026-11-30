@@ -89,3 +89,11 @@ test('email-confirmation signup returns guidance without a failing password logi
  const response=await POST(new Request('https://www.polarpaw.online/api/etsa/auth/register',{method:'POST',body:JSON.stringify({fullName:'Test',email:'test@example.com',password:'valid-test-password'})}));
  assert.equal((await response.json()).confirmationRequired,true);assert.equal(calls,1);assert.equal(response.headers.get('set-cookie'),null);
 });
+
+test('welcome can distinguish absent or rejected returns from specific local destinations',()=>{
+  assert.equal(destination(undefined,null),null);
+  assert.equal(destination('//evil.test',null),null);
+  assert.equal(destination('/founder/assessment',null),null);
+  assert.equal(destination('/dashboard',null),'/dashboard');
+  assert.equal(destination('/etsa/notice?source=discovery',null),'/etsa/notice?source=discovery');
+});

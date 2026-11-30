@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { customerDestination } from "../lib/customer-navigation";
 import styles from "./CustomerAuthPanel.module.css";
 
-export function CustomerAuthPanel({ nextPath = "/dashboard", initialMode = "login" }: { nextPath?: string; initialMode?: "register" | "login" }) {
+export function CustomerAuthPanel({ nextPath = "/dashboard", initialMode = "login", directed = false }: { nextPath?: string; initialMode?: "register" | "login"; directed?: boolean }) {
   const router = useRouter();
   const [mode, setMode] = useState<"register" | "login">(initialMode);
   const [loading, setLoading] = useState(false);
@@ -91,7 +91,7 @@ export function CustomerAuthPanel({ nextPath = "/dashboard", initialMode = "logi
   }
 
   return (
-    <section className={styles.panel} aria-label="Customer access">
+    <section className={styles.panel} data-directed={directed || undefined} aria-label="Customer access">
       <div className={styles.tabs} role="group" aria-label="Account access mode">
         <button type="button" data-active={mode === "register"} onClick={() => { setMode("register"); setError(""); }}>CREATE ACCOUNT</button>
         <button type="button" data-active={mode === "login"} onClick={() => { setMode("login"); setError(""); }}>SIGN IN</button>
@@ -113,7 +113,7 @@ export function CustomerAuthPanel({ nextPath = "/dashboard", initialMode = "logi
         {mode === "login" && <button className={styles.reset} type="button" onClick={requestReset} disabled={loading}>FORGOT PASSWORD?</button>}
         {error && <div className={styles.error} role="alert">{error}</div>}
         <button className={styles.submit} disabled={loading}>
-          {loading ? "AUTHENTICATING…" : mode === "register" ? "CREATE ACCESS & ENTER DASHBOARD" : "SIGN IN & ENTER DASHBOARD"}
+          {loading ? "AUTHENTICATING…" : mode === "register" ? (directed ? "CREATE ACCOUNT & CONTINUE" : "CREATE ACCESS & ENTER DASHBOARD") : (directed ? "SIGN IN & CONTINUE" : "SIGN IN & ENTER DASHBOARD")}
         </button>
       </form>
     </section>
