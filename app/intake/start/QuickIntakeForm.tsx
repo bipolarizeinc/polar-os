@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import { intakeReceiptStatus } from "../../lib/intake-receipt";
 import { intakeDisplayService } from "../../lib/intake-labels";
 import styles from "../intake.module.css";
 
@@ -27,8 +28,7 @@ type Result = {
   recoveryToken?: string;
   recommendedModule: string;
   analysis?: Analysis;
-  persisted: boolean;
-  message?: string;
+  persisted: true;
 };
 
 type IntakeContext = { division: string; service: string; source: string };
@@ -74,14 +74,21 @@ export default function IntakePage() {
       });
       const body = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        setError(body.error ?? "POLAR could not process this intake.");
+      const receipt = intakeReceiptStatus(response.status, body);
+      if (receipt !== "received") {
+        if (receipt === "not-sent") {
+          setError("Your intake was not sent to BPEI. Your answers are still here. Try again without reloading the page.");
+        } else if (receipt === "invalid") {
+          setError("Your intake was not sent. Check the required fields and try again. Your answers are still here.");
+        } else {
+          setError("We couldn’t confirm your intake was received. Your answers are still here. If the problem persists, contact BPEI before trying again.");
+        }
         return;
       }
 
-      setResult(body);
+      setResult(body as Result);
     } catch {
-      setError("POLAR could not reach the intake system. Check your connection and try again.");
+      setError("We couldn’t confirm your intake was received. Check your connection without reloading; your answers are still here.");
     } finally {
       setSubmitting(false);
     }
@@ -91,11 +98,11 @@ export default function IntakePage() {
     return (
       <main className={styles.shell}>
         <section className={styles.confirmation}>
-          <p className={styles.status}>BLUEPRINT EXTRACTION ANALYZED</p>
+          <p className={styles.status}>INTAKE RECEIVED</p>
           <h1>{result.extractionId}</h1>
           <p>First-pass routing: <strong>{result.recommendedModule}</strong></p>
           {result.intakeMode === "quick" && <p>This is a starting point, not the completed Blueprint or a final assessment. BPEI uses the intake to understand what you need and clarify the next step.</p>}
-          <p>{result.persisted ? "Your intake and analysis are secured in the POLAR memory layer." : result.message}</p>
+          <p>Your intake is saved.</p>
 
           {result.analysis && (
             <>
