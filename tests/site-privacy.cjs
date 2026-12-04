@@ -1,12 +1,8 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const ts = require("typescript");
-const mod = { exports: {} };
-new Function("module", "exports", ts.transpileModule(fs.readFileSync("app/lib/site-privacy.ts", "utf8"), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText)(mod, mod.exports);
-const { parsePrivacyChoice, encodePrivacyChoice, measuredPath, showPrivacyControls } = mod.exports;
+const load = require("./support/load-ts.cjs");
+const { parsePrivacyChoice, encodePrivacyChoice, measuredPath, showPrivacyControls } = load()("app/lib/site-privacy.ts");
 
 test("optional measurement has no default and preferences expire", () => {
   assert.equal(parsePrivacyChoice(null, 0), null);
