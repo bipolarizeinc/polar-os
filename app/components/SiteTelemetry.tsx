@@ -76,13 +76,13 @@ export function SiteTelemetry() {
   const showPanel = open || (choice === null && !storageUnavailable);
   return <>
     {choice === "allow" && !gpc && !storageUnavailable && measuredPath(path) && <><Analytics beforeSend={filterEvent}/><SpeedInsights beforeSend={filterEvent}/></>}
-    <div className={styles.links} aria-label="Website policies">
+    <nav className={styles.links} aria-label="Website policies">
       <Link href="/cookies">Cookie policy</Link>
       <Link href="/refunds">Refund information</Link>
       <Link href="/privacy-requests">Privacy requests and deletion</Link>
       <button type="button" ref={settings} aria-expanded={showPanel} aria-controls={showPanel ? "cookie-preferences" : undefined} onClick={() => setOpen(value => !value)}>Cookie settings</button>
       <span role="status" className={styles.srOnly}>{message}</span>
-    </div>
+    </nav>
     {showPanel && <section className={styles.panel} id="cookie-preferences" aria-labelledby="cookie-preferences-title">
       <h2 id="cookie-preferences-title" ref={heading} tabIndex={-1}>Cookie preferences</h2>
       <p>Essential storage keeps sign-in and your choices working. Optional traffic and speed measurement is off unless you allow it. Your choice does not affect access or prices.</p>

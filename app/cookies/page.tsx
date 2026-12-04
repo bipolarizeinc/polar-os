@@ -10,7 +10,7 @@ export default function PolicyPage() {
       <h1>Cookie policy</h1>
       <p>This notice explains how BI POLARIZE ENTERPRISES, INC. uses cookies and browser storage on PolarPaw.online.</p>
       <h2>Essential storage</h2>
-      <p>Sign-in uses cookies to maintain and protect your session. This site uses a first-party browser-storage entry to remember your optional measurement choice for up to six months. You can also clear it in your browser. Clearing sign-in cookies can sign you out.</p>
+      <p>Sign-in uses cookies to maintain and protect your session. This site uses a first-party browser-storage entry to remember your optional measurement choice for up to six months. You can also clear it in your browser. Clearing sign-in cookies can sign you out. The site also uses browser storage to remember requested features such as intro, sound and motion preferences, and to carry your optional ETSA™ career-discovery selections within a browsing session.</p>
       <h2>Optional site measurement</h2>
       <p>On selected public pages, Vercel Web Analytics measures page traffic and Vercel Speed Insights measures performance. These tools are off unless you allow optional measurement. We do not enable these tools on checkout, intake, account, or assessment pages. The free fictional ETSA™ pilot is also excluded.</p>
       <p>We do not send page URL parameters or fragments in these measurement events. This choice does not disable essential hosting or security logs. When your browser signals Global Privacy Control, our optional measurement stays off.</p>
