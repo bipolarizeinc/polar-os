@@ -12,11 +12,11 @@ export function MarketingHeader() {
     </Link>
     <nav className="parity-nav" aria-label="Main navigation">
       <Link href="/">Home</Link>
-      <div className="parity-nav-menu"><Link href="/flagships" aria-haspopup="true">Flagships <span>⌄</span></Link><div className="parity-nav-dropdown">{flagships.map((item)=><Link key={item.slug} href={`/flagships/${item.slug}`}><small>{item.step}</small>{item.shortName}</Link>)}</div></div>
-      <div className="parity-nav-menu"><Link href="/platforms" aria-haspopup="true">Platforms <span>⌄</span></Link><div className="parity-nav-dropdown"><Link href="/intake/start"><small>01</small>Blueprint Extraction</Link><Link href="/etsa"><small>02</small>ETSA™</Link><Link href="/dashboard"><small>03</small>Client Operations</Link></div></div>
+      <div className="parity-nav-menu"><Link href="/flagships">Flagships <span aria-hidden="true">⌄</span></Link><div className="parity-nav-dropdown">{flagships.map((item)=><Link key={item.slug} href={`/flagships/${item.slug}`}><small>{item.step}</small>{item.shortName}</Link>)}</div></div>
+      <div className="parity-nav-menu"><Link href="/platforms">Platforms <span aria-hidden="true">⌄</span></Link><div className="parity-nav-dropdown"><Link href="/intake/start"><small>01</small>Blueprint Extraction</Link><Link href="/etsa"><small>02</small>ETSA™</Link><Link href="/dashboard"><small>03</small>Client Operations</Link></div></div>
       <Link href="/shop">Services & Pricing</Link>
       <Link href="/divisions">Divisions</Link>
-      <div className="parity-nav-menu"><Link href="/about" aria-haspopup="true">Company <span>⌄</span></Link><div className="parity-nav-dropdown parity-company-dropdown"><Link href="/about"><small>01</small>About BPEI</Link><Link href="/contact"><small>02</small>Contact</Link></div></div>
+      <div className="parity-nav-menu"><Link href="/about">Company <span aria-hidden="true">⌄</span></Link><div className="parity-nav-dropdown parity-company-dropdown"><Link href="/about"><small>01</small>About BPEI</Link><Link href="/contact"><small>02</small>Contact</Link></div></div>
     </nav>
     <div className="parity-header-actions"><Link className="parity-client" href="/portal">Client Login</Link><IntakeLink className="parity-nav-cta">Start Intake</IntakeLink></div>
     <MobileNav/>
@@ -32,4 +32,4 @@ export function MarketingFooter() {
   </footer>;
 }
 
-export function MarketingShell({children}:{children:React.ReactNode}) { return <main className="sites-parity"><MarketingHeader/>{children}<MarketingFooter/></main>; }
+export function MarketingShell({children}:{children:React.ReactNode}) { return <div className="sites-parity"><a className="storefront-skip-link" href="#main-content">Skip to main content</a><MarketingHeader/><main id="main-content" tabIndex={-1}>{children}</main><MarketingFooter/></div>; }
