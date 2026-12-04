@@ -69,7 +69,7 @@ export default function PrivacyPage() {
         <p>We keep optional site measurement off when your browser signals Global Privacy Control. The signal does not change essential processing. The site does not otherwise respond to legacy “Do Not Track” signals, for which there is no uniform standard.</p>
 
         <h3>14. Children and age limits</h3>
-        <p>PolarPaw.Online is a general-audience business service and is not directed to children. You must be at least 18 years old to create an account, submit a P.O.L.A.R. intake, take ETSA, or purchase services unless BPEI has documented authorization from a parent, guardian, school, or other legally authorized sponsor. We do not knowingly collect personal information online from a child under 13. If you believe a child submitted information, contact us so we can investigate and delete it when required.</p>
+        <p>PolarPaw.Online is a general-audience business service and is not directed to children. You must be at least 18 years old to create an account, submit a P.O.L.A.R. intake, take ETSA, or purchase services. We do not knowingly collect personal information online from a child under 13. If you believe a child submitted information, contact us so we can investigate and delete it when required.</p>
 
         <h3>15. United States operations</h3>
         <p>BPEI is a Utah corporation operating from the United States. If you access the site from another country, your information may be processed and stored in the United States, where privacy laws may differ from those in your location.</p>
