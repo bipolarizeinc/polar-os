@@ -1,10 +1,12 @@
 .links { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem 1.2rem; padding:1rem; background:#101723; color:#f1f5ff; font-size:.9rem; }
 .links a,.links button { color:#e0f0ff; text-decoration:underline; text-underline-offset:.2em; }
 .links button { background:none; border:0; padding:0; font:inherit; cursor:pointer; }
-.panel { position:fixed; inset:auto auto 4.5rem 1rem; width:min(29rem,calc(100vw - 2rem)); max-height:calc(100dvh - 6rem); overflow:auto; z-index:40; background:#101723; border:1px solid #9bbbe8; border-radius:.7rem; color:#f1f5ff; padding:1rem; box-shadow:0 8px 32px #0009; }
+.panel { position:fixed; inset:auto auto 4.5rem 1rem; width:min(29rem,calc(100vw - 2rem)); max-height:calc(100dvh - 6rem); overflow:auto; z-index:125; background:#101723; border:1px solid #9bbbe8; border-radius:.7rem; color:#f1f5ff; padding:1rem; box-shadow:0 8px 32px #0009; }
 .panel h2 { font-size:1.1rem; margin:0 0 .35rem; }
 .panel p { margin:.4rem 0 .8rem; font-size:.9rem; line-height:1.5; }
 .actions { display:flex; flex-wrap:wrap; gap:.6rem; }
 .actions button { min-height:44px; font:inherit; border:1px solid #9bbbe8; border-radius:.35rem; padding:.5rem .75rem; background:#20334d; color:#fff; cursor:pointer; }
 .links :focus-visible,.panel :focus-visible { outline:3px solid #ffde80; outline-offset:3px; }
 .srOnly { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+@media (max-width: 900px) { .links { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
