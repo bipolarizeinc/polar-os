@@ -1,3 +1,4 @@
+import { ETSA_ADULT_NOTICE_ERROR, ETSA_ADULT_NOTICE_REQUIRED, hasEtsaAdultNotice } from "@/app/lib/etsa/age-attestation";
 import { validEtsaAnswer } from "@/app/lib/etsa/answer-validation";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -17,6 +18,9 @@ export async function POST(request: Request) {
     const sessions = await etsaRest<Array<{id:string;status:string}>>(`etsa_assessment_sessions?id=eq.${encodeURIComponent(assessmentId)}&user_id=eq.${user.id}&select=id,status`, token);
     if (!sessions.length) return NextResponse.json({ error: "Assessment not found." }, { status: 404 });
     if (!["CREATED","IN_PROGRESS","PAUSED"].includes(sessions[0].status)) return NextResponse.json({ error: "This assessment has already been submitted." }, { status: 409 });
+    if (!await hasEtsaAdultNotice(token, user.id)) {
+      return NextResponse.json({ error: ETSA_ADULT_NOTICE_ERROR, code: ETSA_ADULT_NOTICE_REQUIRED }, { status: 403 });
+    }
     const responses = await etsaRest<Array<{question_id:number;answer_value:unknown;answer_text:string|null}>>(`etsa_responses?assessment_id=eq.${assessmentId}&user_id=eq.${user.id}&select=question_id,answer_value,answer_text`, token);
     const answered = new Set(responses.filter(r => validEtsaAnswer(r.question_id, r.answer_value, r.answer_text)).map(r => Number(r.question_id)));
     const missing = Array.from({ length: 70 }, (_, i) => i + 1).filter(id => !answered.has(id));

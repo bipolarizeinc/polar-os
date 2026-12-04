@@ -1,3 +1,4 @@
+import { ETSA_ADULT_NOTICE_ERROR, ETSA_ADULT_NOTICE_REQUIRED, hasEtsaAdultNotice } from "@/app/lib/etsa/age-attestation";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { etsaRest } from "@/app/lib/etsa/data";
@@ -28,6 +29,9 @@ export async function GET() {
     const session = sessions[0];
     const allSessions = await etsaRest<Array<{id:string}>>(`etsa_assessment_sessions?user_id=eq.${user.id}&assessment_version=eq.ETSA-1.0&order=attempt_number.asc&select=id`, token);
     const attemptNumber = Math.max(1, allSessions.findIndex(item => item.id === session.id) + 1);
+    if (["CREATED", "IN_PROGRESS", "PAUSED"].includes(session.status) && !await hasEtsaAdultNotice(token, user.id)) {
+      return NextResponse.json({ error: ETSA_ADULT_NOTICE_ERROR, code: ETSA_ADULT_NOTICE_REQUIRED }, { status: 403 });
+    }
     const responses = await etsaRest<AssessmentResponse[]>(`etsa_responses?assessment_id=eq.${session.id}&order=question_id.asc`, token);
     return NextResponse.json({ session, responses, attemptNumber });
   } catch (error) {
@@ -38,8 +42,9 @@ export async function GET() {
 export async function POST() {
   try {
     const { token, user } = await auth();
-    const consent = await etsaRest<Array<{id:string}>>(`etsa_consent_records?user_id=eq.${user.id}&notice_version=eq.ETSA-DATA-1.0&select=id&limit=1`, token);
-    if (!consent.length) return NextResponse.json({ error: "Please acknowledge the assessment data notice before starting." }, { status: 403 });
+    if (!await hasEtsaAdultNotice(token, user.id)) {
+      return NextResponse.json({ error: ETSA_ADULT_NOTICE_ERROR, code: ETSA_ADULT_NOTICE_REQUIRED }, { status: 403 });
+    }
     const allSessions = await etsaRest<Array<{id:string;status:string;started_at:string}>>(`etsa_assessment_sessions?user_id=eq.${user.id}&assessment_version=eq.ETSA-1.0&order=attempt_number.asc&select=id,status,started_at`, token);
     const active = [...allSessions].reverse().find(item => ["CREATED","IN_PROGRESS","PAUSED","SUBMITTED","SCORING","REVIEW_REQUIRED"].includes(item.status));
     if (active) {

@@ -56,6 +56,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
   }
 
+  if (!(typeof input === "object" && input !== null && "adultConfirmed" in input && input.adultConfirmed === "yes")) {
+    return NextResponse.json({ error: "Confirm you are 18 or older to send an intake.", fields: ["adultConfirmed"] }, { status: 400 });
+  }
+
   const isQuick = typeof input === "object" && input !== null && "intakeMode" in input && input.intakeMode === "quick";
   const parsed = isQuick ? quickIntakeSchema.safeParse(input) : fullIntakeSchema.safeParse(input);
   if (!parsed.success) {
@@ -135,7 +139,7 @@ export async function POST(request: Request) {
         progress_percent: 100,
         last_saved_at: new Date().toISOString(),
         submitted_at: new Date().toISOString(),
-        memory_state: { phase: "analysis", version: 3, routingContext, intakeMode },
+        memory_state: { phase: "analysis", version: 3, routingContext, intakeMode, ageAttestation: "18-plus-v1" },
         analysis_snapshot: analysis,
         clarity_score: analysis.clarityScore,
         readiness_score: analysis.readinessScore,

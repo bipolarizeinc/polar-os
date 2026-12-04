@@ -50,6 +50,7 @@ export default function EtsaResultsPage(){
     const body=await response.json().catch(()=>({}));
     setStarting(false);
     if(!response.ok){
+      if(body.code==="ETSA_ADULT_NOTICE_REQUIRED"){router.push("/etsa/notice");return;}
       if(body.unlockPath){router.push(body.unlockPath);return;}
       setError(body.error||"Unable to start ETSA reassessment.");return;
     }

@@ -6,6 +6,9 @@ import { ensureEtsaProfile } from "@/app/lib/etsa/data";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    if (body?.adultConfirmed !== true) {
+      return NextResponse.json({ error: "Confirm you are 18 or older to create an account." }, { status: 400 });
+    }
     const fullName = String(body.fullName ?? "").trim();
     const email = String(body.email ?? "").trim().toLowerCase();
     const password = String(body.password ?? "");

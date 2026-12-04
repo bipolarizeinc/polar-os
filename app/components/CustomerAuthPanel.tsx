@@ -42,6 +42,7 @@ export function CustomerAuthPanel({ nextPath = "/dashboard", initialMode = "logi
       const data = new FormData(event.currentTarget);
       const payload = mode === "register"
         ? {
+            adultConfirmed: data.get("adultConfirmed") === "yes",
             fullName: String(data.get("fullName") || "").trim(),
             email: String(data.get("email") || "").trim(),
             password: String(data.get("password") || ""),
@@ -107,6 +108,7 @@ export function CustomerAuthPanel({ nextPath = "/dashboard", initialMode = "logi
 
       {notice && <p role="status">{notice}</p>}
       <form className={styles.form} onSubmit={submit}>
+        {mode === "register" && <label className={styles.ageCheck}><input type="checkbox" name="adultConfirmed" value="yes" required /> I confirm I am 18 or older.</label>}
         {mode === "register" && <label>Full name<input name="fullName" autoComplete="name" required /></label>}
         <label>Email<input id="customer-email" name="email" type="email" autoComplete="email" required /></label>
         <label>Password<input name="password" type="password" minLength={mode === "register" ? 8 : undefined} autoComplete={mode === "login" ? "current-password" : "new-password"} required /></label>

@@ -155,6 +155,7 @@ export default function IntakePage() {
       </header>
 
       <form className={styles.form} onSubmit={submit}>
+        <label><input type="checkbox" name="adultConfirmed" value="yes" required /> I confirm I am 18 or older.</label>
         <input type="hidden" name="requestedDivision" value={context.division} />
         <input type="hidden" name="requestedService" value={context.service} />
         <input type="hidden" name="referralSource" value={context.source} />
