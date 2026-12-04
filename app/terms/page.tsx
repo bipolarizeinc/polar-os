@@ -16,7 +16,7 @@ export default function TermsPage() {
 
       <section className="parity-policy-content">
         <h2>Terms of Use</h2>
-        <p><strong>Effective and last updated:</strong> August 27, 2026</p>
+        <p><strong>Effective and last updated:</strong> December 4, 2026</p>
 
         <h3>1. Agreement to these terms</h3>
         <p>These Terms of Use are a binding agreement between you and BI POLARIZE ENTERPRISES, INC. (“BPEI,” “we,” “us,” or “our”) governing PolarPaw.Online and its public and authenticated online systems, including P.O.L.A.R., customer accounts, the customer portal, Identify Your Thing™, and ETSA™. By accessing or using these systems, you accept these Terms and our <Link href="/privacy">Privacy Policy</Link>. If you do not agree, do not use them.</p>
@@ -37,7 +37,7 @@ export default function TermsPage() {
         <p>P.O.L.A.R. and ETSA may produce analyses, scores, talent profiles, readiness classifications, drafts, summaries, risk flags, contradiction flags, recommendations, and routing decisions. These outputs may contain errors, incomplete assumptions, or uncertainty and must be reviewed in context. ETSA does not make autonomous final employment decisions. No AI-assisted output is legal, tax, accounting, medical, lending, investment, regulatory, or other licensed professional advice, and no particular business, funding, hiring, revenue, compliance, or market outcome is guaranteed.</p>
 
         <h3>7. Services, pricing, payment, and refunds</h3>
-        <p>Service descriptions and starting prices on the site are invitations to inquire, not automatic fixed quotes. Scope, fees, deposits, timelines, deliverables, revisions, cancellation, refund eligibility, acceptance, intellectual-property rights, and other project obligations are governed by the applicable proposal, invoice, statement of work, master service agreement, checkout terms, or other written agreement. If these Terms conflict with a signed engagement agreement, that agreement controls for the engagement.</p>
+        <p>Service descriptions and starting prices on the site are invitations to inquire, not automatic fixed quotes. Scope, fees, deposits, timelines, deliverables, revisions, cancellation, refund eligibility, acceptance, intellectual-property rights, and other project obligations are governed by the applicable proposal, invoice, statement of work, master service agreement, checkout terms, or other written agreement. If these Terms conflict with a signed engagement agreement, that agreement controls for the engagement, subject to applicable law. See our <Link href="/refunds">refund information</Link> for how to make a request.</p>
 
         <h3>8. Acceptable use</h3>
         <p>You may not use the site to violate law or rights; submit malicious, deceptive, infringing, or unlawfully obtained material; impersonate another person; harass or exploit anyone; probe or bypass security; access another user’s data; scrape protected content; overload or disrupt systems; reverse engineer restricted components except where law expressly permits; introduce malware; automate abusive requests; or use outputs to make unlawful discriminatory or fully automated high-impact decisions.</p>
