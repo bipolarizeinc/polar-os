@@ -66,12 +66,18 @@ test('auth outage keeps cookies and returns retryable 503',async()=>{
  assert.equal(response.status,503);assert.equal(response.headers.get('set-cookie'),null);
 });
 test('repeat acknowledgment uses insert-only conflict handling',async()=>{
- let preference;
+ let preference, noticeRows;
  const POST=loader({'next/headers':{cookies:async()=>({get:()=>({value:'valid'})})},fetch:async(url,init)=>{
   if(url.includes('/auth/'))return authResponse(200,{id:'customer'});
-  preference=init.headers.Prefer;return authResponse(200,[]);
+  preference=init.headers.Prefer;noticeRows=JSON.parse(init.body);return authResponse(200,[]);
  }})('app/api/etsa/consent/route.ts').POST;
- assert.equal((await POST()).status,200);assert.match(preference,/resolution=ignore-duplicates/);
+ const request = body => new Request("https://www.polarpaw.online/api/etsa/consent",{method:"POST",body:JSON.stringify(body)});
+ assert.equal((await POST(request({adultConfirmed:false,noticeAccepted:true}))).status,400);
+ assert.equal((await POST(request({adultConfirmed:true,noticeAccepted:false}))).status,400);
+ assert.equal(noticeRows,undefined);
+ assert.equal((await POST(request({adultConfirmed:true,noticeAccepted:true}))).status,200);
+ assert.match(preference,/resolution=ignore-duplicates/);
+ assert.deepEqual(noticeRows.map(row=>row.notice_version),["ETSA-DATA-1.0","ETSA-DATA-18PLUS-1.0"]);
 });
 test('submitted assessment cannot be edited',async()=>{
  let writes=0;
@@ -86,7 +92,7 @@ test('submitted assessment cannot be edited',async()=>{
 test('email-confirmation signup returns guidance without a failing password login',async()=>{
  let calls=0;
  const POST=loader({fetch:async()=>{calls++;return authResponse(200,{user:{id:'new-user'}});}})('app/api/etsa/auth/register/route.ts').POST;
- const response=await POST(new Request('https://www.polarpaw.online/api/etsa/auth/register',{method:'POST',body:JSON.stringify({fullName:'Test',email:'test@example.com',password:'valid-test-password'})}));
+ const response=await POST(new Request('https://www.polarpaw.online/api/etsa/auth/register',{method:'POST',body:JSON.stringify({fullName:'Test',email:'test@example.com',password:'valid-test-password',adultConfirmed:true})}));
  assert.equal((await response.json()).confirmationRequired,true);assert.equal(calls,1);assert.equal(response.headers.get('set-cookie'),null);
 });
 
@@ -96,4 +102,27 @@ test('welcome can distinguish absent or rejected returns from specific local des
   assert.equal(destination('/founder/assessment',null),null);
   assert.equal(destination('/dashboard',null),'/dashboard');
   assert.equal(destination('/etsa/notice?source=discovery',null),'/etsa/notice?source=discovery');
+});
+
+test('an unchecked signup never reaches authentication', async()=>{
+ let calls=0;
+ const POST=loader({fetch:async()=>{calls++;return authResponse(200,{});}})('app/api/etsa/auth/register/route.ts').POST;
+ const response=await POST(new Request('https://www.polarpaw.online/api/etsa/auth/register',{method:'POST',body:JSON.stringify({fullName:'Test',email:'test@example.com',password:'valid-test-password',adultConfirmed:'true'})}));
+ assert.equal(response.status,400);assert.equal(calls,0);
+});
+
+test('old notice alone cannot start or save a real assessment', async()=>{
+ let writes=0;
+ const load=loader({'next/headers':{cookies:async()=>({get:()=>({value:'valid'})})},fetch:async(url,init)=>{
+  if(url.includes('/auth/'))return authResponse(200,{id:'customer'});
+  if(init.method==='POST'||init.method==='PATCH')writes++;
+  if(url.includes('etsa_consent_records') && url.includes('ETSA-DATA-18PLUS-1.0'))return authResponse(200,[]);
+  return authResponse(200,[{id:'assessment',status:'IN_PROGRESS'}]);
+ }});
+ const start=await load('app/api/etsa/session/route.ts').POST();
+ const save=await load('app/api/etsa/response/route.ts').PUT(new Request('https://www.polarpaw.online/api/etsa/response',{method:'PUT',body:JSON.stringify({assessmentId:'assessment',questionId:1,answerValue:0})}));
+ for(const response of [start,save]){
+  assert.equal(response.status,403);assert.equal((await response.json()).code,'ETSA_ADULT_NOTICE_REQUIRED');
+ }
+ assert.equal(writes,0);
 });

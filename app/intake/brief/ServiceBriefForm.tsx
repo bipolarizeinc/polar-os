@@ -153,6 +153,7 @@ export default function ServiceBriefForm() {
       </header>
 
       <form className={styles.form} onSubmit={submit}>
+        <label><input type="checkbox" name="adultConfirmed" value="yes" required /> I confirm I am 18 or older.</label>
         <input type="hidden" name="requestedDivision" value={context.division} />
         <input type="hidden" name="requestedService" value={context.service} />
         <input type="hidden" name="referralSource" value={context.source} />
@@ -160,7 +161,6 @@ export default function ServiceBriefForm() {
         <div className={styles.identityGrid}>
           <label>NAME<input name="founderName" autoComplete="name" /></label>
           <label>EMAIL<input name="email" type="email" autoComplete="email" /></label>
-          <label>PHONE<input name="phone" autoComplete="tel" /></label>
           <label>COMPANY OR PROJECT<input name="companyName" /></label>
         </div>
 
@@ -173,6 +173,7 @@ export default function ServiceBriefForm() {
         ))}
 
         {error && <p className={styles.error} role="alert">{error}</p>}
+        <p>We use what you send to review this request and reply about it. Share only what we need to understand the project. Do not include passwords, government IDs, payment-card data, or someone else’s private information. See our <Link href="/privacy">Privacy Policy</Link>.</p>
         <button className={styles.button} disabled={submitting} type="submit">
           {submitting ? "SENDING YOUR BRIEF…" : "SEND SERVICE BRIEF"}
         </button>

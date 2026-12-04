@@ -155,6 +155,7 @@ export default function IntakePage() {
       </header>
 
       <form className={styles.form} onSubmit={submit}>
+        <label><input type="checkbox" name="adultConfirmed" value="yes" required /> I confirm I am 18 or older.</label>
         <input type="hidden" name="requestedDivision" value={context.division} />
         <input type="hidden" name="requestedService" value={context.service} />
         <input type="hidden" name="referralSource" value={context.source} />
@@ -177,7 +178,6 @@ export default function IntakePage() {
           <div className={styles.optionalFields}>
             <div className={styles.identityGrid}>
               <label>NAME<input name="founderName" autoComplete="name" maxLength={200} /></label>
-              <label>PHONE<input name="phone" autoComplete="tel" maxLength={50} /></label>
               <label>COMPANY OR PROJECT<input name="companyName" maxLength={200} /></label>
             </div>
             {fields.filter(([name]) => name !== "thing" && name !== "blocker").map(([name, title, guidance]) => (
@@ -191,6 +191,7 @@ export default function IntakePage() {
         </details>
 
         {error && <p role="alert" className={styles.error}>{error}</p>}
+        <p>We use what you send to review this request and reply about it. Share only what we need to understand the project. Do not include passwords, government IDs, payment-card data, or someone else’s private information. See our <Link href="/privacy">Privacy Policy</Link>.</p>
         <button className={styles.button} disabled={submitting} type="submit">
           {submitting ? "POLAR IS ANALYZING..." : "SEND MY STARTING POINT"}
         </button>

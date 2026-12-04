@@ -19,11 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/etsa",
     "/privacy",
     "/terms",
+    "/cookies",
+    "/refunds",
+    "/privacy-requests",
   ];
 
   const coreRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(["/privacy", "/terms"].includes(route) ? "2026-08-27" : "2026-08-18"),
+    lastModified: new Date(["/privacy", "/terms", "/cookies", "/refunds", "/privacy-requests"].includes(route) ? "2026-12-04" : "2026-08-18"),
     changeFrequency: route === "" ? "weekly" : route === "/services" ? "weekly" : "monthly",
     priority:
       route === ""
@@ -34,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ? 0.9
             : route === "/etsa"
               ? 0.85
-              : ["/privacy", "/terms"].includes(route)
+              : ["/privacy", "/terms", "/cookies", "/refunds", "/privacy-requests"].includes(route)
                 ? 0.4
                 : 0.8,
   }));

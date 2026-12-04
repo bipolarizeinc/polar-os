@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MarketingShell } from "../components/MarketingShell";
 
 export default function PrivacyPage() {
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
 
       <section className="parity-policy-content">
         <h2>Privacy Policy</h2>
-        <p><strong>Effective and last updated:</strong> August 27, 2026</p>
+        <p><strong>Effective and last updated:</strong> December 4, 2026</p>
 
         <h3>1. Scope and responsible company</h3>
         <p>This Privacy Policy applies to PolarPaw.Online and the public and authenticated online systems operated by BI POLARIZE ENTERPRISES, INC. (“BPEI,” “we,” “us,” or “our”), including P.O.L.A.R. intake and recovery, customer accounts, the customer portal, Identify Your Thing™, and ETSA™. It does not replace a separate privacy or confidentiality provision in a signed client agreement.</p>
@@ -42,11 +43,11 @@ export default function PrivacyPage() {
         <p>P.O.L.A.R. and ETSA may organize submissions, calculate scores, identify patterns, flag risks or contradictions, generate drafts, and recommend routing. These systems assist human judgment. ETSA does not make autonomous final employment decisions, and P.O.L.A.R. does not independently create a binding client, legal, lending, tax, investment, regulatory, or employment decision.</p>
 
         <h3>6. Cookies, local storage, and analytics</h3>
-        <p>We use strictly necessary cookies for secure login and session continuity. The site also uses local browser storage to remember preferences such as sound, reduced motion, and whether an introduction has been viewed. Vercel Web Analytics and Speed Insights provide aggregated or anonymized traffic and performance information without third-party advertising cookies. We do not use PolarPaw.Online data for cross-context behavioral advertising.</p>
+        <p>We use essential cookies for login and session continuity and first-party browser storage to remember your optional measurement choice. Vercel Web Analytics and Speed Insights are off unless you allow optional measurement on selected public pages. We do not use these tools on intake, checkout, account or assessment pages, including the fictional pilot. See the <Link href="/cookies">Cookie Policy</Link> for details and how to change your choice.</p>
 
         <h3>7. When we disclose information</h3>
         <p>We may disclose information to service providers that host, secure, authenticate, store, analyze, process payments for, or support the site; to professional advisers subject to appropriate duties; to a successor in a merger, financing, reorganization, or asset transfer; to authorities or other parties when reasonably necessary to comply with law or protect rights and safety; and to another party when you direct or authorize the disclosure.</p>
-        <p>Core providers currently include Vercel for hosting, analytics, and performance measurement, and Supabase for authentication and database services. External checkout, social-media, Trustpilot, and other linked services apply their own privacy policies when you choose to use them.</p>
+        <p>Core providers currently include Vercel for hosting, analytics, and performance measurement, Supabase for authentication and database services, and Stripe for payment processing. External checkout, social-media, Trustpilot, and other linked services apply their own privacy policies when you choose to use them.</p>
 
         <h3>8. No sale of personal information</h3>
         <p>BPEI does not sell personal information for money and does not use or share personal information for targeted advertising. If our practices materially change, we will update this policy and provide any legally required notice or choice before applying the change.</p>
@@ -62,13 +63,13 @@ export default function PrivacyPage() {
 
         <h3>12. Your privacy choices and rights</h3>
         <p>Subject to applicable law and reasonable identity verification, you may request access to, correction of, deletion of, or a portable copy of personal information you provided. You may also withdraw consent where processing depends on consent, object to certain processing, or appeal a denied privacy request. We will not unlawfully discriminate against you for exercising a privacy right.</p>
-        <p>Send requests to <a href="mailto:YourThing@PolarPaw.Online?subject=Privacy%20Request">YourThing@PolarPaw.Online</a> with the subject “Privacy Request.” Describe the request and the account, intake, or assessment involved. We may ask for information needed to verify identity and authority. Authorized agents must provide proof of authority where required.</p>
+        <p>Use our <Link href="/privacy-requests">privacy request and deletion page</Link>. We may need to verify your identity or an authorized representative’s authority. Do not send passwords, recovery tokens, or payment-card details.</p>
 
         <h3>13. Global Privacy Control and Do Not Track</h3>
-        <p>Because we do not sell personal information or use it for targeted advertising, a Global Privacy Control signal does not change those practices. Where applicable law requires recognition of a browser-based opt-out signal, we will honor it. The site does not otherwise respond to legacy “Do Not Track” signals, for which there is no uniform standard.</p>
+        <p>We keep optional site measurement off when your browser signals Global Privacy Control. The signal does not change essential processing. The site does not otherwise respond to legacy “Do Not Track” signals, for which there is no uniform standard.</p>
 
         <h3>14. Children and age limits</h3>
-        <p>PolarPaw.Online is a general-audience business service and is not directed to children. You must be at least 18 years old to create an account, submit a P.O.L.A.R. intake, take ETSA, or purchase services unless BPEI has documented authorization from a parent, guardian, school, or other legally authorized sponsor. We do not knowingly collect personal information online from a child under 13. If you believe a child submitted information, contact us so we can investigate and delete it when required.</p>
+        <p>PolarPaw.Online is a general-audience business service and is not directed to children. You must be at least 18 years old to create an account, submit a P.O.L.A.R. intake, take ETSA, or purchase services. We do not knowingly collect personal information online from a child under 13. If you believe a child submitted information, contact us so we can investigate and delete it when required.</p>
 
         <h3>15. United States operations</h3>
         <p>BPEI is a Utah corporation operating from the United States. If you access the site from another country, your information may be processed and stored in the United States, where privacy laws may differ from those in your location.</p>

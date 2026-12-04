@@ -1,3 +1,4 @@
+import { ETSA_ADULT_NOTICE_ERROR, ETSA_ADULT_NOTICE_REQUIRED, hasEtsaAdultNotice } from "@/app/lib/etsa/age-attestation";
 import { validEtsaAnswer } from "@/app/lib/etsa/answer-validation";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -22,6 +23,9 @@ export async function PUT(request: Request) {
     if (!sessions.length) return NextResponse.json({ error: "Assessment not found." }, { status: 404 });
     if (!["CREATED","IN_PROGRESS","PAUSED"].includes(sessions[0].status)) return NextResponse.json({ error: "This assessment has been submitted. Open results to see its status." }, { status: 409 });
 
+    if (!await hasEtsaAdultNotice(token, user.id)) {
+      return NextResponse.json({ error: ETSA_ADULT_NOTICE_ERROR, code: ETSA_ADULT_NOTICE_REQUIRED }, { status: 403 });
+    }
     const row = {
       assessment_id: assessmentId,
       user_id: user.id,

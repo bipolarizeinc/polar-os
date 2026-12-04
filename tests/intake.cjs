@@ -3,8 +3,8 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const loadTs = require("./support/load-ts.cjs");
 
-const quick = { intakeMode: "quick", thing: "Mobile repair service", blocker: "Calls are missed on jobs", email: "qa@example.test" };
-const expanded = { thing: quick.thing, blocker: quick.blocker, audience: "Drivers", problem: "Missed customer calls", desiredOutcome: "A dependable booking flow" };
+const quick = { adultConfirmed: "yes", intakeMode: "quick", thing: "Mobile repair service", blocker: "Calls are missed on jobs", email: "qa@example.test" };
+const expanded = { adultConfirmed: "yes", thing: quick.thing, blocker: quick.blocker, audience: "Drivers", problem: "Missed customer calls", desiredOutcome: "A dependable booking flow" };
 
 async function submit(payload, config = { mock: true }) {
   let stored;
@@ -33,6 +33,7 @@ test("short intake only requires idea, blocker and valid contact email, without 
   assert.equal(stored.problem, "");
   assert.equal(stored.desired_outcome, "");
   assert.equal(stored.memory_state.intakeMode, "quick");
+  assert.equal(stored.memory_state.ageAttestation, "18-plus-v1");
   assert.equal(stored.memory_state.routingContext.service, "Blueprint");
   assert.equal(stored.memory_state.routingContext.source, "extraction-page");
 });
@@ -97,4 +98,12 @@ test("old extraction attribution remains displayable under the current offering 
   const { intakeDisplayService } = loadTs()("app/lib/intake-labels.ts");
   assert.equal(intakeDisplayService("Idea Extraction Session™"), "Idea Extraction™");
   assert.equal(intakeDisplayService("Marketing Strategy Session"), "Marketing Strategy Session");
+});
+
+test("intake requires a positive age attestation without persisting a rejection", async () => {
+  for (const adultConfirmed of [undefined, "no", true]) {
+    const rejected = await submit({ ...quick, adultConfirmed });
+    assert.equal(rejected.status, 400);
+    assert.equal(rejected.stored, undefined);
+  }
 });

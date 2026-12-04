@@ -25,6 +25,7 @@ export default function EtsaAssessmentPage(){
       const response=await customerRequest("/api/etsa/session");
       if(response.status===401){router.replace("/welcome?mode=login&next=/etsa/assessment");return;}
       const body=await response.json();
+      if(body.code==="ETSA_ADULT_NOTICE_REQUIRED"){router.replace("/etsa/notice");return;}
       if(!response.ok) throw new Error(body.error || "Unable to load your assessment.");
       if(!body.session){router.replace("/etsa/notice");return;}
       if(!["CREATED","IN_PROGRESS","PAUSED"].includes(body.session.status)){router.replace("/etsa/results");return;}
@@ -52,6 +53,7 @@ export default function EtsaAssessmentPage(){
       const response=await customerRequest("/api/etsa/response",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({assessmentId,questionId,answerValue:answers[questionId]??null,answerText:(question.type==="text"||question.type==="challenge")?(textAnswers[questionId]??""):null})});
       const body=await response.json().catch(()=>({}));
       if(response.status===401){router.replace("/welcome?mode=login&next=/etsa/assessment");return false;}
+      if(body.code==="ETSA_ADULT_NOTICE_REQUIRED"){router.replace("/etsa/notice");return false;}
       if(!response.ok)throw new Error(body.error||"Could not save response.");
       return true;
     } catch(error){setError(error instanceof Error ? error.message : "Could not save response.");return false;}

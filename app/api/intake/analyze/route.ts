@@ -2,12 +2,16 @@ import { NextResponse } from "next/server";
 import { analyzeIntake, type IntakeAnalysisInput } from "../../../../lib/polar/analyze-intake";
 
 export async function POST(request: Request) {
-  let payload: IntakeAnalysisInput;
+  let payload: IntakeAnalysisInput & { adultConfirmed?: unknown };
 
   try {
-    payload = (await request.json()) as IntakeAnalysisInput;
+    payload = (await request.json()) as typeof payload;
   } catch {
     return NextResponse.json({ error: "Invalid intake payload." }, { status: 400 });
+  }
+
+  if (payload?.adultConfirmed !== "yes") {
+    return NextResponse.json({ error: "Confirm you are 18 or older to send an intake." }, { status: 400 });
   }
 
   if (!payload.thing?.trim() || !payload.problem?.trim() || !payload.desiredOutcome?.trim()) {
