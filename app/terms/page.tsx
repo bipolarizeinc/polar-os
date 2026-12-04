@@ -22,7 +22,7 @@ export default function TermsPage() {
         <p>These Terms of Use are a binding agreement between you and BI POLARIZE ENTERPRISES, INC. (“BPEI,” “we,” “us,” or “our”) governing PolarPaw.Online and its public and authenticated online systems, including P.O.L.A.R., customer accounts, the customer portal, Identify Your Thing™, and ETSA™. By accessing or using these systems, you accept these Terms and our <Link href="/privacy">Privacy Policy</Link>. If you do not agree, do not use them.</p>
 
         <h3>2. Eligibility and authority</h3>
-        <p>You must be at least 18 years old to create an account, submit an intake, take ETSA, or purchase services unless BPEI has documented authorization from a parent, guardian, school, or other legally authorized sponsor. If you act for a business or another person, you represent that you have authority to bind that party and submit its information.</p>
+        <p>You must be at least 18 years old to create an account, submit an intake, take ETSA, or purchase services. If you act for a business or another person, you represent that you have authority to bind that party and submit its information.</p>
 
         <h3>3. Website purpose; no automatic engagement</h3>
         <p>The site provides information about BPEI, its services, divisions, systems, and intake pathways. Public content is informational. Submitting an inquiry, account registration, assessment, intake, message, payment, or document does not by itself create a client relationship, partnership, fiduciary duty, employment relationship, or obligation to accept or perform work. A client engagement begins only under written terms accepted by BPEI and the client.</p>
