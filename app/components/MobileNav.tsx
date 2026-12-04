@@ -45,7 +45,11 @@ export function MobileNav() {
       <div id="mobile-navigation" inert={!open} className={styles.panel} data-open={open ? "true" : "false"}>
         <nav aria-label="Mobile navigation">
           <Link href="/" onClick={close}>Home</Link>
-          <span className={styles.groupLabel}>FLAGSHIPS // FIVE-STAGE BUILD PATH</span>
+          <Link href="/flagships/blueprint" onClick={close}>Build Your Business · $499</Link>
+          <Link href="/etsa" onClick={close}>ETSA™ · Discover Your Potential</Link>
+          <Link href="/etsa#employers" onClick={close}>Employer Solutions</Link>
+          <Link href="/shop#individual" onClick={close}>Shop Individual Services</Link>
+          <span className={styles.groupLabel}>OUR METHOD // FIVE-STAGE BUILD PATH</span>
           {flagships.map((item)=><Link className={styles.subLink} key={item.slug} href={`/flagships/${item.slug}`} onClick={close}><small>{item.step}</small>{item.shortName}</Link>)}
           {links.slice(1).map(([label, href]) => (
             <Link key={`${label}-${href}`} href={href} onClick={close}>{label}</Link>
@@ -54,7 +58,6 @@ export function MobileNav() {
           <Link href="/command-center" onClick={close}>Recover Blueprint</Link>
           <Link href="/shop" onClick={close}>Services & Pricing</Link>
           <Link href="/services" onClick={close}>Division Capabilities</Link>
-          <Link href="/etsa" onClick={close}>ETSA™</Link>
           <Link href="/intake/start" className={styles.cta} onClick={close}>
             TELL US ABOUT YOUR THING
           </Link>
